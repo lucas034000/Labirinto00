@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido Especial ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+h1{
+    margin-bottom:30px;
+    font-size:2.5rem;
+}
+
+.botoes{
+    position:relative;
+    width:300px;
+    height:120px;
+    margin:auto;
+}
+
+button{
+    border:none;
+    padding:15px 30px;
+    font-size:20px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#sim{
+    background:#4CAF50;
+    color:white;
+}
+
+#nao{
+    background:#f44336;
+    color:white;
+    position:absolute;
+    right:0;
+    top:0;
+}
+
+#heart{
+    font-size:60px;
+    cursor:grab;
+    user-select:none;
+    margin-bottom:20px;
+    display:inline-block;
+}
+
+.sucesso{
+    display:none;
+    text-align:center;
+    color:white;
+}
+
+.sucesso h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.sucesso p{
+    font-size:1.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="pedido">
+    <div id="heart" draggable="true">❤️</div>
+
+    <h1>Aceita ser minha mulher?</h1>
+
+    <div class="botoes">
+        <button id="sim">Sim ❤️</button>
+        <button id="nao">Não 😢</button>
+    </div>
+</div>
+
+<div class="sucesso" id="sucesso">
+    <h1>🎉 PARABÉNS! 🎉</h1>
+    <p>Você aceitou por livre e espontânea pressão. 😂❤️</p>
+</div>
+
+<script>
+const heart = document.getElementById("heart");
+const nao = document.getElementById("nao");
+const sim = document.getElementById("sim");
+
+let dragging = false;
+
+heart.addEventListener("dragstart", () => {
+    dragging = true;
+});
+
+document.addEventListener("dragover", (e) => {
+    e.preventDefault();
+
+    if (!dragging) return;
+
+    const rect = nao.getBoundingClientRect();
+
+    const perto =
+        e.clientX > rect.left - 80 &&
+        e.clientX < rect.right + 80 &&
+        e.clientY > rect.top - 80 &&
+        e.clientY < rect.bottom + 80;
+
+    if (perto) {
+        const maxX = window.innerWidth - nao.offsetWidth;
+        const maxY = window.innerHeight - nao.offsetHeight;
+
+        nao.style.left = Math.random() * maxX + "px";
+        nao.style.top = Math.random() * maxY + "px";
+        nao.style.position = "fixed";
+    }
+});
+
+document.addEventListener("dragend", () => {
+    dragging = false;
+});
+
+sim.addEventListener("click", () => {
+    document.getElementById("pedido").style.display = "none";
+    document.getElementById("sucesso").style.display = "block";
+});
+</script>
+
+</body>
+</html>
